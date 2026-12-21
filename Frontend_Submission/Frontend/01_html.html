@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CampusDesk student assignment and course tracking page demonstrating semantic HTML, forms, tables, and attributes." />
+  <title>CampusDesk - HTML Fundamentals</title>
+</head>
+<body>
+  <!--
+    Topic: HTML
+    Sub-topics covered: Elements, forms, tables, attributes, semantic HTML
+    Reference: https://developer.mozilla.org/en-US/docs/Web/HTML
+    Duration: 1 Day
+
+    Quick study notes:
+    - Always wrap the page in semantic landmarks (header, nav, main, section, article, aside, footer)
+      so screen readers and search engines understand the layout without relying only on div tags.
+    - Pair every form control with a <label for="..."> matching its id for accessibility.
+    - Use proper table sections (caption, thead, tbody, tfoot) and scope attributes on headers.
+  -->
+
+  <!-- 1. SEMANTIC HTML: header, nav, and landmark structure                 -->
+  <header id="page-top" class="site-header">
+    <h1>CampusDesk Student Portal</h1>
+    <p>Keep track of your semester courses, lab submissions, and mentor feedback.</p>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#course-overview">Courses</a></li>
+        <li><a href="#submission-form">Submit Assignment</a></li>
+        <li><a href="#deadline-table">Deadlines</a></li>
+        <li><a href="#study-tips">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HTML ELEMENTS & ATTRIBUTES: id, class, data-*, lang, title, etc. -->
+    <section id="course-overview" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Active Courses</h2>
+
+      <!-- Article represents a self-contained piece of content -->
+      <article class="course-card" data-course-code="CS301" data-credits="4">
+        <h3>Web Application Engineering</h3>
+        <p>
+          Focuses on <abbr title="HyperText Markup Language">HTML</abbr>,
+          <abbr title="Cascading Style Sheets">CSS</abbr>, TypeScript, and
+          component-based frontend development.
+        </p>
+        <p>
+          Instructor: <strong>Prof. Meera Joshi</strong> |
+          Next Lab: <time datetime="2026-12-23T10:30">23 Dec 2026, 10:30 AM</time>
+        </p>
+        <progress value="70" max="100" aria-label="Course progress">70%</progress>
+      </article>
+
+      <article class="course-card" data-course-code="CS304" data-credits="3">
+        <h3>Software Testing &amp; Quality</h3>
+        <p>Covers unit testing, debugging workflows, and code review habits.</p>
+        <figure>
+          <img
+            src="assets/testing-pyramid.png"
+            alt="Diagram showing unit tests at the base, integration tests in the middle, and end-to-end tests at the top"
+            width="480"
+            height="240"
+            loading="lazy"
+          />
+          <figcaption>Figure 1: Balancing unit, integration, and UI tests.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- 3. FORMS: fieldset, legend, input types, select, textarea, buttons  -->
+    <section id="submission-form" aria-labelledby="form-heading">
+      <h2 id="form-heading">Submit an Assignment</h2>
+      <p>Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+
+      <form action="/api/assignments/submit" method="post" enctype="multipart/form-data" autocomplete="on">
+        <fieldset>
+          <legend>Student Details</legend>
+
+          <div>
+            <label for="student-name">Full Name *</label>
+            <input
+              type="text"
+              id="student-name"
+              name="studentName"
+              placeholder="e.g. Kirtan Shah"
+              required
+              minlength="2"
+              maxlength="60"
+            />
+          </div>
+
+          <div>
+            <label for="student-email">College Email *</label>
+            <input
+              type="email"
+              id="student-email"
+              name="studentEmail"
+              placeholder="kirtan@campus.edu"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="roll-number">Roll Number *</label>
+            <input
+              type="text"
+              id="roll-number"
+              name="rollNumber"
+              pattern="[A-Z]{2}[0-9]{4}"
+              title="Use two uppercase letters followed by four digits, e.g. CS2041"
+              placeholder="CS2041"
+              required
+            />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assignment Info</legend>
+
+          <div>
+            <label for="course-select">Course *</label>
+            <select id="course-select" name="courseCode" required>
+              <option value="">-- Choose a course --</option>
+              <option value="CS301">CS301 - Web Application Engineering</option>
+              <option value="CS304">CS304 - Software Testing &amp; Quality</option>
+              <option value="CS309">CS309 - Version Control &amp; Collaboration</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="repo-url">GitHub Repository URL *</label>
+            <input
+              type="url"
+              id="repo-url"
+              name="repositoryUrl"
+              placeholder="https://github.com/username/project"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="submission-date">Submission Date</label>
+            <input type="date" id="submission-date" name="submissionDate" value="2026-12-21" />
+          </div>
+
+          <div>
+            <label for="confidence-range">Self-assessed completion (%)</label>
+            <input type="range" id="confidence-range" name="completion" min="0" max="100" step="10" value="90" />
+          </div>
+
+          <div>
+            <span>Submission Type:</span>
+            <input type="radio" id="type-individual" name="submissionType" value="individual" checked />
+            <label for="type-individual">Individual</label>
+
+            <input type="radio" id="type-pair" name="submissionType" value="pair" />
+            <label for="type-pair">Pair</label>
+          </div>
+
+          <div>
+            <label for="attachment">Upload Notes (PDF or ZIP)</label>
+            <input type="file" id="attachment" name="attachment" accept=".pdf,.zip" />
+          </div>
+
+          <div>
+            <label for="comments">Reviewer Notes</label>
+            <textarea
+              id="comments"
+              name="comments"
+              rows="4"
+              cols="45"
+              maxlength="400"
+              placeholder="Mention anything the reviewer should check first..."
+            ></textarea>
+          </div>
+
+          <div>
+            <input type="checkbox" id="confirm-original" name="confirmOriginal" required />
+            <label for="confirm-original">I confirm this work was written by me.</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit">Send Submission</button>
+          <button type="reset">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. TABLES: caption, thead, tbody, tfoot, scope, colspan             -->
+    <section id="deadline-table" aria-labelledby="table-heading">
+      <h2 id="table-heading">Upcoming Deadlines</h2>
+
+      <table>
+        <caption>Semester Assignment Tracker (Fall 2026)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Course</th>
+            <th scope="col">Task Title</th>
+            <th scope="col">Due Date</th>
+            <th scope="col">Status</th>
+            <th scope="col">Marks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">CS301</th>
+            <td>Semantic HTML Portal Page</td>
+            <td><time datetime="2026-12-22">22 Dec 2026</time></td>
+            <td>Submitted</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <th scope="row">CS301</th>
+            <td>Responsive Grid Dashboard</td>
+            <td><time datetime="2026-12-26">26 Dec 2026</time></td>
+            <td>In Progress</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <th scope="row">CS304</th>
+            <td>Service Unit Tests with Vitest</td>
+            <td><time datetime="2026-12-30">30 Dec 2026</time></td>
+            <td>Pending</td>
+            <td>20</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Total Graded Weight</td>
+            <td>45</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- Aside holds supporting information related to the main content -->
+    <aside id="study-tips" aria-labelledby="tips-heading">
+      <h2 id="tips-heading">Quick Study Checklist</h2>
+      <details open>
+        <summary>Before pushing your HTML file</summary>
+        <ol>
+          <li>Keep one main <code>&lt;h1&gt;</code> per page and avoid skipping heading levels.</li>
+          <li>Always provide meaningful <code>alt</code> text on informative images.</li>
+          <li>Check form labels and required attributes using keyboard navigation.</li>
+        </ol>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 CampusDesk Learning Notes. Built for HTML fundamentals practice.</p>
+    <p><a href="#page-top">Back to top</a></p>
+  </footer>
+</body>
+</html>
