@@ -24,3 +24,4 @@ My full-stack internship training notes and practice code organized across three
 - Each topic is kept in a **single self-contained file** so it is easy to read and submit without jumping across dozens of tiny packages.
 - Code targets modern versions throughout: **Java 21**, **MySQL 8.4 LTS**, **Spring Boot 3.3 / Jakarta EE 10**, **Spring Kafka 3.2+**, **Spring Security 6**, **Angular 17**, **PrimeNG 17**, and **Vitest v2**.
 - `Maven.xml` is named for the topic (rename to `pom.xml` or run with `mvn -f Maven.xml` if building with Maven), and test files can be renamed to `*Test.java` for Surefire auto-discovery.
+
